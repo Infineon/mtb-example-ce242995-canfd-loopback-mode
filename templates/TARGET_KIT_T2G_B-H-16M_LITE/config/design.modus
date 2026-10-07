@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Configuration app="BACKEND" formatVersion="15" lastSavedWith="Configurator Backend" lastSavedWithVersion="3.70.0" toolsPackage="ModusToolbox 3.7.0" xmlns="http://cypress.com/xsd/cydesignfile_v7">
+<Configuration app="BACKEND" formatVersion="15" lastSavedWith="Configurator Backend" lastSavedWithVersion="3.80.0" toolsPackage="ModusToolbox 3.8.0" xmlns="http://cypress.com/xsd/cydesignfile_v7">
     <Devices>
         <Device mpn="CYT6BJ8DDE">
             <BlockConfig>
@@ -301,16 +301,6 @@
                 <Block location="ioss[0].port[19].pin[1]">
                     <Aliases>
                         <Alias value="CYBSP_ETH_RXD_1"/>
-                    </Aliases>
-                </Block>
-                <Block location="ioss[0].port[21].pin[0]">
-                    <Aliases>
-                        <Alias value="CYBSP_WCO_IN"/>
-                    </Aliases>
-                </Block>
-                <Block location="ioss[0].port[21].pin[1]">
-                    <Aliases>
-                        <Alias value="CYBSP_WCO_OUT"/>
                     </Aliases>
                 </Block>
                 <Block location="ioss[0].port[21].pin[5]">
@@ -2326,7 +2316,7 @@
                         <Param id="traceModeSerial" value="true"/>
                     </Parameters>
                 </Personality>
-                <Personality template="pin" version="3.0" instance="x-3kJfywarE">
+                <Personality template="pin" version="4.0" instance="CruivznKjqE">
                     <Block location="ioss[0].port[0].pin[0]" locked="true">
                         <Aliases>
                             <Alias value="CYBSP_DEBUG_UART_RX"/>
@@ -2346,7 +2336,7 @@
                         <Param id="vtrip" value="CY_GPIO_VTRIP_CMOS"/>
                     </Parameters>
                 </Personality>
-                <Personality template="pin" version="3.0" instance="yaDlvyItA5I">
+                <Personality template="pin" version="4.0" instance="vnkSooBWd_Y">
                     <Block location="ioss[0].port[0].pin[1]" locked="true">
                         <Aliases>
                             <Alias value="CYBSP_DEBUG_UART_TX"/>
@@ -2366,7 +2356,7 @@
                         <Param id="vtrip" value="CY_GPIO_VTRIP_CMOS"/>
                     </Parameters>
                 </Personality>
-                <Personality template="pin" version="3.0" instance="vrvdoHNLZRc">
+                <Personality template="pin" version="4.0" instance="5wNNXz2Rw14">
                     <Block location="ioss[0].port[5].pin[0]" locked="true">
                         <Aliases>
                             <Alias value="CYBSP_USER_LED"/>
@@ -2389,7 +2379,7 @@
                         <Param id="vtrip" value="CY_GPIO_VTRIP_CMOS"/>
                     </Parameters>
                 </Personality>
-                <Personality template="pin" version="3.0" instance="epQrBjY33Ns">
+                <Personality template="pin" version="4.0" instance="dV22mC2h0uQ">
                     <Block location="ioss[0].port[5].pin[3]" locked="true">
                         <Aliases>
                             <Alias value="CYBSP_USER_BTN1"/>
@@ -2410,7 +2400,47 @@
                         <Param id="vtrip" value="CY_GPIO_VTRIP_CMOS"/>
                     </Parameters>
                 </Personality>
-                <Personality template="pin" version="3.0" instance="wMvi50CuJ4k">
+                <Personality template="pin" version="4.0" instance="yaZs9-d3J7k">
+                    <Block location="ioss[0].port[21].pin[0]" locked="true">
+                        <Aliases>
+                            <Alias value="CYBSP_WCO_IN"/>
+                        </Aliases>
+                    </Block>
+                    <Parameters>
+                        <Param id="DriveModes" value="CY_GPIO_DM_ANALOG"/>
+                        <Param id="driveStrength" value="CY_GPIO_DRIVE_1_2"/>
+                        <Param id="driveStrengthTrim" value="CY_GPIO_DRIVE_STRENGTH_DEFAULT"/>
+                        <Param id="inFlash" value="true"/>
+                        <Param id="initialState" value="0"/>
+                        <Param id="isrTrigger" value="CY_GPIO_INTR_DISABLE"/>
+                        <Param id="nonSec" value="1"/>
+                        <Param id="pullUpRes" value="CY_GPIO_PULLUP_RES_DISABLE"/>
+                        <Param id="sioOutputBuffer" value="true"/>
+                        <Param id="slewRate" value="CY_GPIO_SLEW_FAST"/>
+                        <Param id="vtrip" value="CY_GPIO_VTRIP_CMOS"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="pin" version="4.0" instance="us9zSbMC_rw">
+                    <Block location="ioss[0].port[21].pin[1]" locked="true">
+                        <Aliases>
+                            <Alias value="CYBSP_WCO_OUT"/>
+                        </Aliases>
+                    </Block>
+                    <Parameters>
+                        <Param id="DriveModes" value="CY_GPIO_DM_ANALOG"/>
+                        <Param id="driveStrength" value="CY_GPIO_DRIVE_1_2"/>
+                        <Param id="driveStrengthTrim" value="CY_GPIO_DRIVE_STRENGTH_DEFAULT"/>
+                        <Param id="inFlash" value="true"/>
+                        <Param id="initialState" value="0"/>
+                        <Param id="isrTrigger" value="CY_GPIO_INTR_DISABLE"/>
+                        <Param id="nonSec" value="1"/>
+                        <Param id="pullUpRes" value="CY_GPIO_PULLUP_RES_DISABLE"/>
+                        <Param id="sioOutputBuffer" value="true"/>
+                        <Param id="slewRate" value="CY_GPIO_SLEW_FAST"/>
+                        <Param id="vtrip" value="CY_GPIO_VTRIP_CMOS"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="pin" version="4.0" instance="_njPUCNFOzs">
                     <Block location="ioss[0].port[21].pin[2]" locked="true">
                         <Aliases>
                             <Alias value="CYBSP_ECO_IN"/>
@@ -2421,7 +2451,7 @@
                         <Param id="driveStrength" value="CY_GPIO_DRIVE_1_2"/>
                         <Param id="driveStrengthTrim" value="CY_GPIO_DRIVE_STRENGTH_DEFAULT"/>
                         <Param id="inFlash" value="true"/>
-                        <Param id="initialState" value="1"/>
+                        <Param id="initialState" value="0"/>
                         <Param id="isrTrigger" value="CY_GPIO_INTR_DISABLE"/>
                         <Param id="nonSec" value="1"/>
                         <Param id="pullUpRes" value="CY_GPIO_PULLUP_RES_DISABLE"/>
@@ -2430,7 +2460,7 @@
                         <Param id="vtrip" value="CY_GPIO_VTRIP_CMOS"/>
                     </Parameters>
                 </Personality>
-                <Personality template="pin" version="3.0" instance="lpBahHhGgI4">
+                <Personality template="pin" version="4.0" instance="NYZ9OAksRfM">
                     <Block location="ioss[0].port[21].pin[3]" locked="true">
                         <Aliases>
                             <Alias value="CYBSP_ECO_OUT"/>
@@ -2441,7 +2471,7 @@
                         <Param id="driveStrength" value="CY_GPIO_DRIVE_1_2"/>
                         <Param id="driveStrengthTrim" value="CY_GPIO_DRIVE_STRENGTH_DEFAULT"/>
                         <Param id="inFlash" value="true"/>
-                        <Param id="initialState" value="1"/>
+                        <Param id="initialState" value="0"/>
                         <Param id="isrTrigger" value="CY_GPIO_INTR_DISABLE"/>
                         <Param id="nonSec" value="1"/>
                         <Param id="pullUpRes" value="CY_GPIO_PULLUP_RES_DISABLE"/>
@@ -2450,7 +2480,7 @@
                         <Param id="vtrip" value="CY_GPIO_VTRIP_CMOS"/>
                     </Parameters>
                 </Personality>
-                <Personality template="pin" version="3.0" instance="mj6do3lpjxo">
+                <Personality template="pin" version="4.0" instance="qsm_QTJOR8k">
                     <Block location="ioss[0].port[23].pin[4]" locked="true">
                         <Aliases>
                             <Alias value="CYBSP_SWO"/>
@@ -2470,7 +2500,7 @@
                         <Param id="vtrip" value="CY_GPIO_VTRIP_CMOS"/>
                     </Parameters>
                 </Personality>
-                <Personality template="pin" version="3.0" instance="WmbvCvOoUX8">
+                <Personality template="pin" version="4.0" instance="hY6KI6jvPl8">
                     <Block location="ioss[0].port[23].pin[5]" locked="true">
                         <Aliases>
                             <Alias value="CYBSP_SWDCK"/>
@@ -2490,7 +2520,7 @@
                         <Param id="vtrip" value="CY_GPIO_VTRIP_TTL"/>
                     </Parameters>
                 </Personality>
-                <Personality template="pin" version="3.0" instance="fyzAYFVr5C0">
+                <Personality template="pin" version="4.0" instance="Kf5uDf8TNRs">
                     <Block location="ioss[0].port[23].pin[6]" locked="true">
                         <Aliases>
                             <Alias value="CYBSP_SWDIO"/>
@@ -2620,7 +2650,7 @@
                         <Param id="sourceClock" value="lfclk"/>
                     </Parameters>
                 </Personality>
-                <Personality template="eco" version="3.0" instance="IWqKIvuee9U">
+                <Personality template="eco" version="5.0" instance="t1kmME6EWLA">
                     <Block location="srss[0].clock[0].eco[0]" locked="true"/>
                     <Parameters>
                         <Param id="accuracyPpm" value="0"/>
@@ -2679,7 +2709,7 @@
                         <Param id="actionCsv" value="FAULT"/>
                         <Param id="divider" value="1"/>
                         <Param id="sourceClockCsv" value="IMO"/>
-                        <Param id="sourceClockNumber" value="4"/>
+                        <Param id="sourceClockNumber" value="3"/>
                     </Parameters>
                 </Personality>
                 <Personality template="hfclk" version="4.0" instance="burh-Cuzxa8">
@@ -2756,7 +2786,7 @@
                         <Param id="actionCsv" value="FAULT"/>
                         <Param id="divider" value="1"/>
                         <Param id="sourceClockCsv" value="IMO"/>
-                        <Param id="sourceClockNumber" value="0"/>
+                        <Param id="sourceClockNumber" value="5"/>
                     </Parameters>
                 </Personality>
                 <Personality template="ilo" version="3.0" instance="yljzpq-80ME">
@@ -2825,7 +2855,7 @@
                 <Personality template="pathmux" version="3.0" instance="XmVe3Fhs-qw">
                     <Block location="srss[0].clock[0].pathmux[5]" locked="true"/>
                     <Parameters>
-                        <Param id="sourceClock" value="imo"/>
+                        <Param id="sourceClock" value="ilo0"/>
                     </Parameters>
                 </Personality>
                 <Personality template="pathmux" version="3.0" instance="tDee7aDBFmU">
@@ -2837,7 +2867,7 @@
                 <Personality template="periclk" version="2.0" instance="KBIDh08zG1M">
                     <Block location="srss[0].clock[0].periclk[0]" locked="true"/>
                     <Parameters>
-                        <Param id="divider" value="1"/>
+                        <Param id="divider" value="2"/>
                     </Parameters>
                 </Personality>
                 <Personality template="mxs40pll400" version="1.0" instance="argT-O4XgW0">
@@ -2851,7 +2881,7 @@
                     <Block location="srss[0].clock[0].pll400m[1]" locked="true"/>
                     <Parameters>
                         <Param id="configuration" value="auto"/>
-                        <Param id="desiredFrequency" value="125.000"/>
+                        <Param id="desiredFrequency" value="123.000"/>
                     </Parameters>
                 </Personality>
                 <Personality template="pll" version="3.0" instance="ND-8eqvHjTw">
@@ -2875,11 +2905,22 @@
                 <Personality template="slowclk" version="2.0" instance="nRf5atIOCHY">
                     <Block location="srss[0].clock[0].slowclk[0]" locked="true"/>
                     <Parameters>
-                        <Param id="divider" value="1"/>
+                        <Param id="divider" value="2"/>
                     </Parameters>
                 </Personality>
                 <Personality template="timerclk" version="3.0" instance="zLbtDtLNsOY">
                     <Block location="srss[0].clock[0].timerclk[0]" locked="true"/>
+                </Personality>
+                <Personality template="wco" version="4.0" instance="LPt_uag-pFc">
+                    <Block location="srss[0].clock[0].wco[0]" locked="true"/>
+                    <Parameters>
+                        <Param id="accuracyPpm" value="150"/>
+                        <Param id="clockLostDetection" value="false"/>
+                        <Param id="clockPort" value="CY_SYSCLK_WCO_NOT_BYPASSED"/>
+                        <Param id="clockSupervisor" value="CY_SYSCLK_WCO_CSV_SUPERVISOR_ILO"/>
+                        <Param id="lossAction" value="CY_SYSCLK_CSV_ERROR_FAULT"/>
+                        <Param id="lossWindow" value="CY_SYSCLK_CSV_LOSS_4_CYCLES"/>
+                    </Parameters>
                 </Personality>
                 <Personality template="power_v3" version="1.0" instance="GAEsG2RhAXE">
                     <Block location="srss[0].power[0]" locked="true"/>
@@ -2952,6 +2993,14 @@
                 <Net>
                     <Port name="ioss[0].port[0].pin[1].digital_inout[0]"/>
                     <Port name="scb[0].uart_tx[0]"/>
+                </Net>
+                <Net>
+                    <Port name="ioss[0].port[21].pin[0].analog[0]"/>
+                    <Port name="srss[0].clock[0].wco[0].wco_in[0]"/>
+                </Net>
+                <Net>
+                    <Port name="ioss[0].port[21].pin[1].analog[0]"/>
+                    <Port name="srss[0].clock[0].wco[0].wco_out[0]"/>
                 </Net>
                 <Net>
                     <Port name="ioss[0].port[21].pin[2].analog[0]"/>
