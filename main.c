@@ -45,6 +45,7 @@
 #include "cycfg.h"
 #include "cybsp.h"
 #include "cy_retarget_io.h"
+#include "mtb_hal.h"
 
 /******************************************************************************
 * Macros
@@ -57,23 +58,20 @@
 
 /* CAN channel number */
 
-/*For TRAVEO T2G family Cluster series*/
-#if defined CY_DEVICE_TVIIC2D6M 
-#define CAN_HW_CHANNEL          (1u)
-#define CAN_BUFFER_INDEX        (0u)
-
-/* CAN data length code, frame has 8 data bytes in this example */
-#define CAN_DLC                 (8u)
 #define NON_ISO_OPERATION       (0u)
-#else
 
-/*For TRAVEO T2G family body high CYT4BF, CYT6BJ and body entry CYT2BL series*/
-#define CAN_HW_CHANNEL          (2u)
+/*For TRAVEO T2G family board define*/
+#if defined (CY_DEVICE_TVIIBE1M) || defined (CY_DEVICE_TVIIC2D4M)
+#define CAN_HW_CHANNEL          0
+#elif defined (CY_DEVICE_TVIIC2D6M)
+#define CAN_HW_CHANNEL          1
+#else /* for CY_DEVICE_TVIIBH8M but except KIT_T2G-B-H_EVK, CY_DEVICE_TVIIBH16M, CY_DEVICE_TVIIBE4M */
+#define CAN_HW_CHANNEL          2
+#endif
 #define CAN_BUFFER_INDEX        (0u)
 
 /* CAN data length code, frame has 8 data bytes in this example */
 #define CAN_DLC                 (8u)
-#endif
 
 #define LED_DELAY_MS            (100u)
 
@@ -113,7 +111,7 @@ cy_stc_sysint_t button_intr_config =
 cy_stc_canfd_context_t canfd_context; 
 
 /* Variable which holds the button pressed status */
-bool ButtonIntrFlag = false;
+volatile bool ButtonIntrFlag = false;
 
 /* Array to store the data bytes of the CAN FD frame */
 uint32_t canfd_dataBuffer[] = 
@@ -122,12 +120,10 @@ uint32_t canfd_dataBuffer[] =
     [CANFD_DATA_1] = 0x08070605U,
 };
 
-/* For Body high and cluster devices MTB-HAL (COMPONENT_MTB_HAL) is used for cy_retarget_io_init() function initialization */
-#if defined (CY_DEVICE_TVIIBH8M) || defined (CY_DEVICE_TVIIBH4M) || defined (CY_DEVICE_TVIIBH16M) || defined (CY_DEVICE_TVIIC2D6M) 
 /* For the Retarget -IO (Debug UART) usage */
 static cy_stc_scb_uart_context_t    UART_context;        
 static mtb_hal_uart_t               UART_hal_obj;           
-#endif
+
 /*******************************************************************************
 * Function Definitions
 *******************************************************************************/
@@ -170,7 +166,6 @@ int main(void)
     /* Enable global interrupts */
     __enable_irq();
 
-    #if defined (CY_DEVICE_TVIIBH8M) || defined (CY_DEVICE_TVIIBH4M) || defined (CY_DEVICE_TVIIBH16M) || defined (CY_DEVICE_TVIIC2D6M) 
     /* Debug UART init */
     result = (cy_rslt_t)Cy_SCB_UART_Init(UART_HW, &UART_config, &UART_context);
 
@@ -198,12 +193,6 @@ int main(void)
     {
         CY_ASSERT(0);
     }
-    #endif
-
-    /* For body entry CYT2BL series, CY-HAL (CY_USING_HAL) is used for cy_retarget_io_init() function initialization*/
-    #if defined CY_DEVICE_TVIIBE
-    cy_retarget_io_init(CYBSP_DEBUG_UART_TX, CYBSP_DEBUG_UART_RX, CY_RETARGET_IO_BAUDRATE);
-    #endif
 
     printf("\x1b[2J\x1b[;H");
     printf("===============================================================\r\n");
@@ -362,4 +351,3 @@ void canfd_rx_callback (bool                        rxFIFOMsg,
 }
 
 /* [] END OF FILE */
-
